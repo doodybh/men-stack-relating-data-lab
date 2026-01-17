@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Details</title>
+</head>
+
+<body>
+  <%- include('navbar') %>
+
+  <h1>Course Details</h1>
+  <h3>Title: <u><%= foundCourse.title %></u></h3>
+  <p>Description: <%= foundCourse.description %></p>
+  <p>Price: <%= foundCourse.price %></p>
+  <p>Instructor: <%= foundCourse.instructor.name %></p>
+<a href="/courses/<%= foundCourse._id %>/reviews">Reviews</a>
+<br><br>
+  <a href="/courses/update/<%= foundCourse._id %>">Edit Course</a>
+  <br /><br />
+  <form action="/courses/delete/<%= foundCourse._id %>" method="post">
+    <button>Delete Course</button>
+  </form>
+  <br />
+  <a href="/courses">Back to Courses</a>
+</body>
+
+</html>

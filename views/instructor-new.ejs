@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Instructor</title>
+  </head>
+  <body>
+    <%- include('navbar') %>
+
+    <h1>Create Instructor</h1>
+
+    <form action="/instructors" method="post">
+      <label for="name">Name:</label>
+      <input type="text" name="name" id="name" />
+
+      <label for="email">Email:</label>
+      <input type="text" name="email" id="email" />
+
+      <label for="yearsOfExperience">Years of Experience:</label>
+      <input type="number" name="yearsOfExperience" id="yearsOfExperience" />
+      <button>Create Instructor</button>
+    </form>
+    <br />
+    <a href="/instructors">Back to Instructors</a>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Update Instructor</title>
+  </head>
+  <body>
+    <%- include('navbar') %>
+
+    <h1>Update Instructor</h1>
+
+    <form action="/instructors/update/<%= foundInstructor._id %>" method="post">
+      <label for="name">Name:</label>
+      <input value="<%= foundInstructor.name %>" type="text" name="name" id="name" />
+
+      <label for="email">Email:</label>
+      <input value="<%= foundInstructor.email %>" type="text" name="email" id="email" />
+
+      <label for="yearsOfExperience">Years of Experience:</label>
+      <input value="<%= foundInstructor.yearsOfExperience %>" type="number" name="yearsOfExperience" id="yearsOfExperience" />
+      <button>Update Instructor</button>
+    </form>
+    <br />
+    <a href="/instructors/<%= foundInstructor._id %>">Back to Details</a>
+  </body>
+</html>

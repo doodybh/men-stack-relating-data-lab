@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Reviews</title>
+  </head>
+  <body>
+    <%- include('navbar') %>
+    <h1>Course Reviews</h1>
+    <h3>Add Review to <u><%= foundCourse.title %></u>: </h3>
+    <form action="/courses/<%= foundCourse._id %>/reviews" method="post">
+      <label for="studentName">Student Name:</label>
+      <input type="text" name="studentName" id="studentName" />
+
+      <label for="rating">Rating:</label>
+      <input type="text" name="rating" id="rating" />
+
+      <label for="comment">Comment:</label>
+      <input type="text" name="comment" id="comment" />
+      <button>Submit</button>
+    </form>
+    <br>
+<hr>
+    <% foundCourse.reviews.forEach(oneReview => { %>
+     <p><b>Student: <%= oneReview.studentName %></b></p>
+     <p>Rating: <%= oneReview.rating %></p>
+     <p>Comment: <%= oneReview.comment %></p>
+     <br>
+    <% }) %>
+    <a href="/courses/<%= foundCourse._id %>">Back to Details</a>
+  </body>
+</html>

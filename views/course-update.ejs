@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Course</title>
+</head>
+<body>
+    <%- include('navbar') %>
+
+    <h1>Update Course</h1>
+
+        <form action="/courses/update/<%= foundCourse._id %>" method="post">
+      <label for="title">Title:</label>
+      <input value="<%= foundCourse.title %>" type="text" name="title" id="title" />
+
+      <label for="description">Description:</label>
+      <input  value="<%= foundCourse.description %>" type="text" name="description" id="description" />
+
+      <label for="price">Price:</label>
+      <input value="<%= foundCourse.price %>" type="text" name="price" id="price" />
+
+      <label for="instructor">Instructor:</label>
+          <select name="instructor" id="instructor">
+              <% allInstructors.forEach(oneInstructor => { %>
+                <option  <% if (oneInstructor._id.equals(foundCourse.instructor._id)) { %> selected <% } %> value="<%= oneInstructor._id %>"><%= oneInstructor.name %></option>
+        <% }) %>
+
+      <label for="reviews">Review:</label>
+      <select name="reviews" id="reviews"></select>
+      <button>Update Course</button>
+    </form>
+<br>
+    <a href="/courses/<%= foundCourse._id %>">Back to Details</a>
+</body>
+</html>
